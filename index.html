@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>힐링펫라이프 - 반려동물과 함께하는 치유의 시간</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#944a00",
+                    "on-secondary-fixed": "#2e150b",
+                    "inverse-primary": "#ffb783",
+                    "on-tertiary-fixed": "#271900",
+                    "primary-container": "#e67e22",
+                    "tertiary-fixed": "#ffdeaa",
+                    "primary-fixed": "#ffdcc5",
+                    "primary": "#944a00",
+                    "on-tertiary-container": "#422e05",
+                    "surface-dim": "#e1d9cb",
+                    "surface-container-high": "#efe7d9",
+                    "outline": "#897365",
+                    "outline-variant": "#dcc1b1",
+                    "surface-variant": "#e9e2d3",
+                    "secondary-fixed-dim": "#ebbcac",
+                    "on-surface": "#1e1b13",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#e3c28c",
+                    "primary-fixed-dim": "#ffb783",
+                    "surface-container-highest": "#e9e2d3",
+                    "on-primary-container": "#502600",
+                    "on-tertiary-fixed-variant": "#5a4319",
+                    "tertiary": "#745a2e",
+                    "secondary": "#7a5649",
+                    "inverse-on-surface": "#f8f0e1",
+                    "surface-container-low": "#fbf3e4",
+                    "tertiary-container": "#b39563",
+                    "on-secondary-fixed-variant": "#603f33",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fdcdbc",
+                    "on-secondary-container": "#795548",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#1e1b13",
+                    "surface-bright": "#fff8ef",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#301400",
+                    "on-surface-variant": "#564337",
+                    "surface-container": "#f5edde",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#343026",
+                    "on-primary-fixed-variant": "#713700",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#fff8ef",
+                    "background": "#fff8ef",
+                    "secondary-fixed": "#ffdbcf",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max-width": "1200px",
+                    "section-gap": "80px",
+                    "margin-desktop": "40px",
+                    "unit": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+                    "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                    "display-lg": ["Plus Jakarta Sans", "sans-serif"],
+                    "title-md": ["Plus Jakarta Sans", "sans-serif"],
+                    "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+                    "body-lg": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%);
+        }
+        .floating-interaction:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(148, 74, 0, 0.08);
+        }
+        .nav-item-active {
+            color: #944a00;
+            font-weight: 700;
+            border-bottom: 2px solid #944a00;
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-surface-container/80 docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max-width mx-auto h-20">
+<a class="text-title-md font-headline-lg text-primary dark:text-primary-fixed-dim" href="#">
+                힐링펫라이프
+            </a>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="nav-item-active text-primary font-bold transition-colors duration-300" href="#">Channel</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#">About</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#">Latest Videos</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-sm text-label-sm active:scale-95 transition-all duration-200 shadow-sm hover:bg-primary-container">
+                    구독하기
+                </button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+<img alt="Hero background" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqCuqOmxEEz4tkGmK4J30RRwv3g5-frCWDEsGcU-nYEhnm6oisuLx9Zv5QRMNiR1xmwJM25O9kkbZ6UpsoHZK_eNTn4Nj3pefC9wpXR_WK11xkXHSHFxTq5CwcT10i-zRAPaTj7H458nbSNEVpXISX9_3fXmlKgNzyNZIfoPMpnDd2SglefCYbgXwrlk3e49Ua45LCTcVrHrlIDgABuFDcw0l-3sahFjcn_SWkjuYSleKfxWjPEiRV-hri4EVwSKfP7hrI9topQHKY"/>
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl">
+<h1 class="text-white font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg mb-6 leading-tight">
+                    우리의 하루는 반려동물과 함께 더 특별해진다
+                </h1>
+<p class="text-white/90 font-body-lg text-body-lg mb-10 max-w-2xl mx-auto">
+                    반려동물과 함께하는 따뜻한 일상, 힐링펫라이프에서 만나보세요.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-title-md text-title-md flex items-center justify-center gap-2 transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<span class="material-symbols-outlined">play_circle</span>
+                        채널 보러가기
+                    </button>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="grid md:grid-cols-2 gap-gutter items-center">
+<div class="order-2 md:order-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full mb-6">
+<span class="material-symbols-outlined text-[18px]">potted_plant</span>
+<span class="text-label-sm font-label-sm">우리의 가치</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-6 text-on-surface">반려동물과 함께하는 치유의 시간</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg mb-8 leading-relaxed">
+                        힐링펫라이프는 단순히 정보를 전달하는 공간이 아닙니다. 반려동물의 눈망울에서 찾는 평온함, 함께 걷는 산책길의 햇살, 그리고 서로를 아끼는 마음을 영상에 담아냅니다.
+                    </p>
+<div class="space-y-6">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 transition-all hover:bg-surface-container-high">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">감성 브이로그</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">반려동물과의 소중한 일상을 고화질 시네마틱 영상으로 기록합니다.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 transition-all hover:bg-surface-container-high">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">tips_and_updates</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">반려 동물 팁</h4>
+<p class="text-on-surface-variant text-body-md font-body-md">전문가와 함께하는 올바른 케어 방법과 건강 정보를 공유합니다.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-fixed rounded-[40px] opacity-30 group-hover:opacity-50 transition-opacity blur-2xl"></div>
+<img class="relative z-10 w-full rounded-[32px] shadow-xl transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A close-up portrait of a happy Golden Retriever sitting in a sun-drenched field during the golden hour. The soft afternoon light creates a warm glow around the dog's fur, emphasizing a peaceful and healing atmosphere. The background consists of soft-focus greenery and warm bokeh, perfectly matching the brand's aesthetic of comfort and serenity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsA3Br2Bb9K6BJ5JNMa-9BvRCvc52XqW3ywGYWepD0E8CpKkRZj_QYhnPWyh4-54IPAv2Q5AFmT2umESGrNzSX92zvWguSW8LLIcGbkD7G4dKEoTPfmMR7VZtGtMbQ-lXp_mfw3S6jqs-qFuGwINmLpx4bcs69XJ_iN8Ff3hASiqs3GB4tk2QqNPTi1nLw_KdNl-wyasO-z-khI8M8LskmcGiLIDysM98SjY5Lk128gN1bm50H-ciYIswMivwC4WaUbo7_XAaPjicQ"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature/Video Section -->
+<section class="bg-surface-container-lowest py-section-gap">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-2">추천 영상</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">오늘 당신의 마음에 쉼표가 되어줄 영상들을 골랐습니다.</p>
+</div>
+<button class="hidden md:flex items-center gap-2 text-primary font-title-md transition-all hover:gap-3">
+                        전체 보기 <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Bento Grid inspired layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Featured Video Card -->
+<div class="md:col-span-2 relative overflow-hidden rounded-[24px] group h-[400px]">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A wide-angle cinematic shot of a person and their dog walking along a serene forest path as sunlight filters through the autumn leaves. The image captures a profound sense of companionship and natural healing. Warm earth tones and soft textures dominate the scene, reflecting the modern tactile design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGcDBjUdkYGC99IVNZl67ITmd460F-ZPq8ZstNbQMtHui7DFPbJF-wUqlX0bC28us_7DP7J9LSdLy4laWv3kDk8QsSViXIBLdrNEnoJ5vXy6vDAl7OSnNbnqqWPmLEx-c0b5ihj5C6DNnZ7rnZfZnT5uokudXWcfdpwe43mr1rEhZaiRGLCaKPNUNdLtb4fJQVLPcsvBkxeC9BTQoqoEzttuC_2rmZqp2sGIal0kTBO-uJ54Fz54PN5EhiMAwe53j1QZYVvPczQlUL"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8 text-white">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-label-sm font-label-sm mb-4 inline-block">인기 급상승</span>
+<h3 class="font-headline-lg text-headline-lg mb-2">강아지와 함께하는 조용한 오후 산책</h3>
+<div class="flex items-center gap-4 text-white/80 font-body-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 12:45</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">visibility</span> 2.4만회</span>
+</div>
+</div>
+<button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Side Card 1 -->
+<div class="bg-surface border border-outline-variant/30 rounded-[24px] p-6 flex flex-col justify-between floating-interaction transition-all duration-300">
+<div>
+<div class="aspect-video rounded-xl overflow-hidden mb-6">
+<img class="w-full h-full object-cover" data-alt="An adorable kitten playing with a ball of yarn in a cozy, sunlit living room. The room features soft cream-colored furniture and warm wooden floors. The lighting is soft and diffused, creating a comforting and gentle visual experience consistent with a healing vlog aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR3BjYhTer3nadtoixAGzRNvnmHX_Vqee27tgDW8DsnzFGWwaYd8mX9ijXdRFK7CflIOL1PHNvf9MaGoRpEuRdexTgOVsgIspPjsKl2KKsrDbuHDD9DlyMr4FBqWwEtJmCMRtwrjgG9l4Iu5yB7T6ImjZoG21BV-zYyL71bamKSOFAnZBdVvlibDY12BvLek_OY9WfLlmfwyqiM1N41QDuOEOeO5KT0Jp1B7Ax83YqRkrN0VQUq7tyk5dHX4RPwdZ6H-6JUdMZOkxC"/>
+</div>
+<h3 class="font-title-md text-title-md mb-2">초보 집사를 위한 가이드</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">반려묘와 첫 만남부터 케어까지</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">어제 게시</span>
+<span class="material-symbols-outlined text-primary">bookmark</span>
+</div>
+</div>
+<!-- Side Card 2 -->
+<div class="bg-secondary-container text-on-secondary-container rounded-[24px] p-6 floating-interaction transition-all duration-300 md:col-start-3 md:row-start-1 md:row-span-1">
+<div class="flex flex-col h-full">
+<div class="bg-white/40 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary">potted_plant</span>
+</div>
+<h3 class="font-title-md text-title-md mb-4">특별한 레시피:<br/>건강 수제 간식 만들기</h3>
+<p class="text-on-secondary-container/80 text-body-md font-body-md mb-6">첨가물 없는 자연의 맛으로 보답하세요.</p>
+<img class="w-full h-32 object-cover rounded-xl mt-auto" data-alt="A collection of handmade dog treats arranged artistically on a rustic wooden cutting board. Fresh ingredients like carrots and apples are visible in the background. The lighting is high-key and bright, evoking a sense of health and natural wellness in a clean, modern kitchen setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD57VgztVp8DoK6n8TEHUxGxKVy_NGDTnSqMO4bMBRlRtHNn4LM10c8-_4sPU7_NeSlZwz-Bf_cuZgjqIqVR9gYN_iPL4uuOajKO2Tyc112hF0vq1RqDhtinHjCZkhQF36x3tSRJR_e1_fPhgHDTTU-B_FLIhhAJ1TbOB2b7H8pDNr85zlp9gyghjPQ4wQeWzMETaAwu21yOTWfwBWuxPA_34lqwqQEcQwxbS8x2iBHGUrUjeVnWBUHgeqcpB0p_1ccHRYzpPTs8RH"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscription CTA -->
+<section class="py-section-gap px-margin-mobile">
+<div class="max-w-container-max-width mx-auto bg-primary-container rounded-[40px] p-12 md:p-24 relative overflow-hidden text-center">
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-primary rounded-full blur-3xl opacity-20"></div>
+<div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-64 h-64 bg-tertiary-fixed rounded-full blur-3xl opacity-20"></div>
+<div class="relative z-10">
+<h2 class="text-white font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg mb-8">
+                        오늘도 수고한 당신에게<br/>힐링을 선물하세요
+                    </h2>
+<p class="text-white/90 font-body-lg text-body-lg mb-12 max-w-xl mx-auto">
+                        구독을 통해 매일 업데이트되는 따뜻한 이야기들을 가장 먼저 만나보세요. 힐링펫라이프는 당신의 일상을 응원합니다.
+                    </p>
+<button class="bg-white text-primary px-12 py-5 rounded-full font-title-md text-title-md shadow-xl hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+                        구독하고 매일 힐링하기
+                    </button>
+<div class="mt-10 flex justify-center gap-6">
+<div class="text-white/70">
+<p class="font-headline-lg text-headline-lg mb-1">12K</p>
+<p class="text-label-sm font-label-sm">Total Subscribers</p>
+</div>
+<div class="w-px h-12 bg-white/20"></div>
+<div class="text-white/70">
+<p class="font-headline-lg text-headline-lg mb-1">450+</p>
+<p class="text-label-sm font-label-sm">Healing Stories</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface full-width">
+<div class="flex flex-col md:flex-row justify-between items-start w-full py-12 px-margin-desktop max-w-container-max-width mx-auto gap-gutter">
+<div class="flex flex-col gap-6 max-w-sm">
+<span class="text-headline-lg font-headline-lg text-primary dark:text-primary-fixed-dim">
+                    힐링펫라이프
+                </span>
+<p class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md">
+                    반려동물과 함께하는 따뜻한 치유의 시간. 일상의 작은 행복을 영상으로 나눕니다.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-lg">play_circle</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-lg">photo_camera</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-12">
+<div class="flex flex-col gap-4">
+<h5 class="text-on-surface font-title-md text-title-md">Menu</h5>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors duration-200" href="#">YouTube</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors duration-200" href="#">Instagram</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-on-surface font-title-md text-title-md">Legal</h5>
+<nav class="flex flex-col gap-2">
+<a class="text-on-surface-variant dark:text-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors duration-200" href="#">Terms</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors duration-200" href="#">Privacy</a>
+</nav>
+</div>
+</div>
+</div>
+<div class="w-full border-t border-outline-variant/20 py-8 px-margin-desktop max-w-container-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-on-surface-variant dark:text-surface-variant font-label-sm text-label-sm text-center md:text-left">
+                © 2024 Healing Pet Life. All rights reserved. 반려동물과 함께하는 따뜻한 치유의 시간.
+            </p>
+<p class="text-on-surface-variant dark:text-surface-variant font-label-sm text-label-sm italic opacity-60">
+                Created with Love for Pets
+            </p>
+</div>
+</footer>
+<script>
+        // Smooth scroll interaction
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
